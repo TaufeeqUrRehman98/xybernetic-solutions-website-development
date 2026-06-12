@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #050A0F;
+  --bg-surface: #0A1628;
+  --bg-elevated: #0F1E36;
+  --neon-green: #00FF87;
+  --neon-blue: #00C6FF;
+  --neon-violet: #7C3AED;
+  --text-primary: #F0F4FF;
+  --text-secondary: #94A3B8;
+  --text-muted: #475569;
+  --border-subtle: #1E3A5F;
+  --border-active: #00FF8740;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #050A0F;
+  color: #F0F4FF;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050A0F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00FF87;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00FF87cc;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #00FF87 #050A0F;
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Grain texture background */
+.grain-bg {
+  background-color: #0A1628;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* Marquee */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+/* Hexagon clip for process steps */
+.hexagon {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* Neon glow animation */
+@keyframes neonPulse {
+  0%, 100% { box-shadow: 0 0 0px #00FF8700; }
+  50% { box-shadow: 0 0 24px #00FF8760, 0 0 48px #00FF8730; }
+}
+
+.neon-pulse {
+  animation: neonPulse 2.5s ease-in-out infinite;
+}
+
+/* Prevent overscroll on mobile */
+html, body {
+  overscroll-behavior: none;
+}
